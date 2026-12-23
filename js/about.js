@@ -12,6 +12,8 @@
   const overlay = document.getElementById("previewOverlay");
   const previewImage = document.getElementById("previewImage");
   const closeBtn = overlay?.querySelector(".close-preview");
+  const linefieldHost = document.querySelector("[data-linefield]");
+  const sourceIndex = document.getElementById("sourceIndex");
 
   let currentSlide = 0;
   let autoSlideInterval = null;
@@ -21,6 +23,12 @@
     if (totalSlides === 0) return;
     currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
     carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+    if (sourceIndex) {
+      sourceIndex.textContent =
+        `SOURCE ${String(currentSlide + 1).padStart(2, "0")} / ${String(totalSlides).padStart(2, "0")}`;
+    }
+    // 当前照片即线场采样来源
+    window.LineField?.setSource(linefieldHost, slides[currentSlide]);
   }
 
   function stopAutoSlide() {
@@ -97,6 +105,19 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stopAutoSlide();
     else startAutoSlide();
+  });
+
+  document.getElementById("previewCurrentBtn")?.addEventListener("click", () => {
+    const current = slides[currentSlide];
+    if (current) openPreview(current.src, current.alt);
+  });
+
+  slides.forEach((img) => {
+    img.addEventListener("load", () => {
+      if (img === slides[currentSlide]) {
+        window.LineField?.setSource(linefieldHost, img);
+      }
+    });
   });
 
   showSlide(0);

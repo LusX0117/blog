@@ -1,66 +1,44 @@
-/* 登录页样式（已移除误粘贴且未使用的管理后台规则） */
-html,
 body {
-  font-family: "Segoe UI", "微软雅黑", sans-serif;
-  background-color: #f5f7fc;
-  color: #333;
-  line-height: 1.6;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-  display: flex;
   align-items: center;
   justify-content: center;
-}
-
-* {
-  box-sizing: border-box;
+  padding: var(--spacing-24);
 }
 
 .login-box {
-  background-color: #fff;
-  padding: 2rem 3rem;
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-  width: 320px;
+  width: 100%;
+  max-width: 360px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-cards);
+  padding: var(--card-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+}
+
+.login-box > .label {
+  color: var(--color-annotation);
 }
 
 .login-box h2 {
-  text-align: center;
-  color: #3b5ca8;
-  margin-bottom: 2rem;
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
 }
 
-.login-box input[type="text"],
-.login-box input[type="password"] {
+#loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+}
+
+.login-box .source-button {
   width: 100%;
-  padding: 0.6rem;
-  margin-bottom: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 1rem;
-}
-
-.login-box button {
-  width: 100%;
-  padding: 0.8rem;
-  background-color: #3b5ca8;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 1rem;
-  cursor: pointer;
-  font-weight: bold;
-  transition: background 0.3s;
-}
-
-.login-box button:hover {
-  background-color: #2d467a;
 }
 
 .error {
-  color: red;
-  font-size: 0.9rem;
+  color: var(--color-signal-red);
+  font-size: var(--text-label);
+  line-height: 1.4;
   text-align: center;
-  margin-top: 0.5rem;
+  min-height: 1.4em;
 }

@@ -1,0 +1,150 @@
+/* ==========================================================================
+   量化线场 — 线场卡片与画布
+   四档竖线（1 / 2 / 3 / 4 px）由 JS 生成，画布与容器同宽高，不做裁切。
+   ========================================================================== */
+.linefield-card,
+.linefield-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-cards);
+  padding: var(--card-padding);
+  transition: box-shadow 200ms ease;
+}
+
+.linefield-card:hover,
+.linefield-hero:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.linefield-card {
+  aspect-ratio: 0.70;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+}
+
+.linefield-hero {
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 三种底色，对比线色由 JS 按底色读取 */
+.linefield-card--pale,
+.linefield-hero--pale {
+  background: var(--surface-pale-card);
+  color: var(--color-ink);
+  --line-color: var(--color-ink);
+}
+
+.linefield-card--blue,
+.linefield-hero--blue {
+  background: var(--surface-electric-blue);
+  color: var(--color-paper);
+  --line-color: var(--color-paper);
+}
+
+.linefield-card--night,
+.linefield-hero--night {
+  background: var(--surface-night-field);
+  color: var(--color-paper);
+  --line-color: var(--color-paper);
+}
+
+.linefield-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.linefield-card__content,
+.linefield-hero__content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+}
+
+.linefield-card__top,
+.linefield-hero__top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--spacing-16);
+}
+
+.linefield-card__label {
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+}
+
+.linefield-card__bottom {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+}
+
+.linefield-card__title {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--font-weight-regular);
+}
+
+/* 深底卡片上的次级按钮沿用检测蓝聚焦与描边规则 */
+.linefield-card--blue .source-button,
+.linefield-card--night .source-button,
+.linefield-hero--blue .source-button,
+.linefield-hero--night .source-button {
+  color: var(--color-paper);
+  border-color: rgba(250, 250, 248, 0.55);
+}
+
+.linefield-card--blue .source-button:hover,
+.linefield-card--night .source-button:hover,
+.linefield-hero--blue .source-button:hover,
+.linefield-hero--night .source-button:hover {
+  border-color: var(--color-detection-blue);
+}
+
+.linefield-card--blue .coordinate,
+.linefield-card--night .coordinate,
+.linefield-hero--blue .coordinate,
+.linefield-hero--night .coordinate {
+  color: rgba(250, 250, 248, 0.72);
+}
+
+/* 卡片阵列：固定宽高比 0.70、间距 24px */
+.linefield-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-24);
+}
+
+@media (max-width: 960px) {
+  .linefield-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .linefield-grid {
+    grid-template-columns: 1fr;
+  }
+  .linefield-card {
+    min-height: 460px;
+  }
+}

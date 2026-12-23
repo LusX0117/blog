@@ -4,57 +4,100 @@
   <meta charset="UTF-8" />
   <title>管理后台 - 卢尚贤</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/manage.css">
 </head>
 <body>
+  <nav>
+    <div class="logo">卢尚贤的博客</div>
+    <ul>
+      <li><a href="index.html">主页</a></li>
+      <li><a href="manage.html" aria-current="page">管理</a></li>
+    </ul>
+  </nav>
 
-  <h1>内容管理中心</h1>
+  <div class="page-shell">
+    <main>
+      <header class="hero-head">
+        <p class="label">STUDIO / CONTENT</p>
+        <h1>内容管理中心</h1>
+      </header>
 
-  <!-- 首页无需手动管理，靠其他模块自动更新 -->
+      <!-- 首页无需手动管理，靠其他模块自动更新 -->
+      <div class="section" id="blogManager">
+        <h2>博客管理</h2>
+        <form id="blogForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="blogTitle">标题</label>
+              <input class="param-input" type="text" id="blogTitle">
+            </div>
+            <div class="field">
+              <label for="blogExcerpt">摘要</label>
+              <input class="param-input" type="text" id="blogExcerpt">
+            </div>
+          </div>
+          <div class="field">
+            <label for="blogContent">内容</label>
+            <textarea class="param-input" id="blogContent" rows="4"></textarea>
+          </div>
+          <button type="submit" class="source-button">添加博客</button>
+        </form>
+        <div class="item-list" id="blogList"></div>
+      </div>
 
-  <div class="section" id="blogManager">
-    <h2>博客管理</h2>
-    <form id="blogForm">
-      <label>标题</label>
-      <input type="text" id="blogTitle">
-      <label>摘要</label>
-      <input type="text" id="blogExcerpt">
-      <label>内容</label>
-      <textarea id="blogContent" rows="4"></textarea>
-      <button type="submit">添加博客</button>
-    </form>
+      <div class="section" id="recommendManager">
+        <h2>推荐管理</h2>
+        <form id="recForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="recCategory">类别</label>
+              <select class="param-input" id="recCategory">
+                <option>音乐</option>
+                <option>电影</option>
+                <option>服装</option>
+                <option>游戏</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="recTitle">标题</label>
+              <input class="param-input" type="text" id="recTitle">
+            </div>
+            <div class="field">
+              <label for="recExcerpt">摘要</label>
+              <input class="param-input" type="text" id="recExcerpt">
+            </div>
+            <div class="field">
+              <label for="recLink">链接</label>
+              <input class="param-input" type="text" id="recLink">
+            </div>
+          </div>
+          <button type="submit" class="source-button">添加推荐</button>
+        </form>
+        <div class="item-list" id="recList"></div>
+      </div>
 
-    <div class="item-list" id="blogList"></div>
+      <div class="section" id="aboutEditor">
+        <h2>关于我</h2>
+        <div class="field">
+          <label for="aboutText">简介内容</label>
+          <textarea class="param-input" id="aboutText" rows="6"></textarea>
+        </div>
+        <button type="button" id="saveAboutBtn" class="source-button">保存内容</button>
+      </div>
+    </main>
   </div>
 
-  <div class="section" id="recommendManager">
-    <h2>推荐管理</h2>
-    <form id="recForm">
-      <label>类别</label>
-      <select id="recCategory">
-        <option>音乐</option>
-        <option>电影</option>
-        <option>服装</option>
-        <option>游戏</option>
-      </select>
-      <label>标题</label>
-      <input type="text" id="recTitle">
-      <label>摘要</label>
-      <input type="text" id="recExcerpt">
-      <label>链接</label>
-      <input type="text" id="recLink">
-      <button type="submit">添加推荐</button>
-    </form>
-
-    <div class="item-list" id="recList"></div>
-  </div>
-
-  <div class="section" id="aboutEditor">
-    <h2>关于我</h2>
-    <label>简介内容</label>
-    <textarea id="aboutText" rows="6"></textarea>
-    <button type="button" id="saveAboutBtn">保存内容</button>
-  </div>
+  <footer>
+    <span>&copy; 2025 卢尚贤 个人博客</span>
+    <div class="annotation-meta">
+      <span>一条路径，四档线宽</span>
+      <span class="mono">4 STEPS / 1280 PX</span>
+    </div>
+  </footer>
 
   <script src="js/utils.js"></script>
   <script src="js/manage.js"></script>

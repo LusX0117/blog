@@ -1,69 +1,327 @@
-/* 四个内容页共用的基础样式：reset、导航、页脚 */
-* {
+/* ==========================================================================
+   量化线场 — 设计 Token 与基础样式
+   ========================================================================== */
+:root {
+  /* Colors */
+  --color-paper: #fafaf8;
+  --color-ink: #202220;
+  --color-pale-card: #eeeeeb;
+  --color-electric-blue: #2152e7;
+  --color-detection-blue: #267dff;
+  --color-signal-red: #ec353e;
+  --color-night-field: #111212;
+  --color-border: #d9dbd5;
+  --color-annotation: #686b64;
+
+  /* Typography — Font Families */
+  --font-serif: "Instrument Serif", Georgia, "Songti SC", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Typography — Scale */
+  --text-display: 60px;
+  --leading-display: 1.02;
+  --tracking-display: -0.02em;
+  --text-heading-lg: 48px;
+  --leading-heading-lg: 1.05;
+  --text-heading: 32px;
+  --leading-heading: 1.1;
+  --text-body: 14px;
+  --leading-body: 1.6;
+  --text-body-sm: 13px;
+  --leading-body-sm: 1.55;
+  --text-label: 12px;
+  --leading-label: 1.4;
+  --tracking-label: 0.08em;
+  --text-coordinate: 11px;
+  --leading-coordinate: 1.4;
+  --tracking-coordinate: 0.04em;
+
+  /* Typography — Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+
+  /* Spacing */
+  --spacing-unit: 8px;
+  --spacing-8: 8px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+  --spacing-96: 96px;
+  --spacing-112: 112px;
+
+  /* Layout */
+  --page-max-width: 1280px;
+  --section-gap: 96px;
+  --card-padding: 28px;
+  --element-gap: 16px;
+
+  /* Border Radius */
+  --radius-cards: 17px;
+  --radius-buttons: 999px;
+  --radius-inputs: 12px;
+
+  /* Surfaces */
+  --surface-paper: #fafaf8;
+  --surface-pale-card: #eeeeeb;
+  --surface-electric-blue: #2152e7;
+  --surface-night-field: #111212;
+
+  /* Elevation */
+  --shadow-card-hover: 0 12px 32px rgba(32, 34, 32, 0.08);
+}
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* 仅在 body 与表单控件上设置字体，避免通配符重复继承 */
 body,
 button,
 input,
 textarea,
 select {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-sans);
 }
 
 body {
-  background: #f9fbfd;
-  color: #333;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  -webkit-font-smoothing: antialiased;
 }
 
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Studio Nav ---------- */
 nav {
-  height: 64px;
-  background: #e7f0fc;
-  padding: 1rem 2rem;
+  background: var(--color-paper);
+  border-bottom: 1px solid var(--color-border);
+  padding: 20px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 6px rgba(81, 101, 137, 0.3);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  gap: var(--spacing-24);
 }
 
 nav .logo {
-  font-weight: 700;
-  font-size: 1.5rem;
-  letter-spacing: 2px;
-  user-select: none;
-  color: #3b5ca8;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  white-space: nowrap;
 }
 
 nav ul {
   list-style: none;
   display: flex;
-  gap: 1.5rem;
+  align-items: center;
+  gap: var(--spacing-24);
+  flex-wrap: wrap;
 }
 
 nav ul li a {
-  font-weight: 600;
-  color: #3b5ca8;
-  text-decoration: none;
+  font-size: var(--text-body);
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--color-border);
+  transition: text-decoration-color 150ms ease, color 150ms ease;
 }
 
-nav ul li a:hover {
-  color: #ea99b7;
+nav ul li a:hover,
+nav ul li a:focus-visible {
+  text-decoration-color: var(--color-detection-blue);
 }
 
+nav ul li a[aria-current="page"] {
+  font-weight: var(--font-weight-medium);
+  text-decoration-color: var(--color-ink);
+}
+
+/* ---------- Layout ---------- */
+.page-shell {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  flex-grow: 1;
+}
+
+.section {
+  margin-top: var(--section-gap);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  margin-bottom: var(--spacing-24);
+  padding-bottom: var(--spacing-16);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-head h2 {
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+}
+
+.coordinate,
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-coordinate);
+  line-height: var(--leading-coordinate);
+  letter-spacing: var(--tracking-coordinate);
+  color: var(--color-annotation);
+}
+
+.label {
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: var(--leading-label);
+}
+
+/* ---------- Source Button ---------- */
+.source-button,
+.btn-source {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-buttons);
+  padding: 10px 20px;
+  font-size: var(--text-body);
+  line-height: 1.4;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.source-button:hover,
+.source-button:focus-visible {
+  border-color: var(--color-detection-blue);
+}
+
+.source-button:focus-visible,
+.btn-source:focus-visible {
+  outline: 2px solid var(--color-detection-blue);
+  outline-offset: 4px;
+}
+
+/* ---------- Parameter Input ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: var(--text-body);
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.param-input,
+input[type="text"],
+input[type="password"],
+textarea,
+select {
+  width: 100%;
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-inputs);
+  padding: 12px 16px;
+  font-size: var(--text-body);
+  line-height: 1.4;
+  color: var(--color-ink);
+  transition: border-color 150ms ease;
+}
+
+.param-input:focus,
+input[type="text"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--color-detection-blue);
+  outline-offset: 2px;
+  border-color: var(--color-detection-blue);
+}
+
+.param-input[aria-invalid="true"],
+input[aria-invalid="true"] {
+  border-color: var(--color-signal-red);
+}
+
+/* ---------- Annotation Footer ---------- */
 footer {
-  text-align: center;
-  padding: 1rem 0;
-  background: #e7f0fc;
-  color: #666;
-  font-size: 0.9rem;
-  user-select: none;
+  margin-top: var(--spacing-96);
+  border-top: 1px solid var(--color-border);
+  padding: var(--spacing-24);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-16);
+  flex-wrap: wrap;
+  font-size: var(--text-label);
+  line-height: 1.4;
+  color: var(--color-annotation);
+}
+
+footer .annotation-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+footer .mono {
+  font-size: var(--text-coordinate);
+}
+
+@media (max-width: 720px) {
+  nav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  nav ul {
+    gap: 16px;
+  }
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

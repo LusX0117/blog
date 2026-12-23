@@ -1,169 +1,181 @@
-body {
-  background: #fff;
+.hero-head {
+  margin-top: var(--spacing-64);
+  margin-bottom: var(--spacing-48);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
 }
 
-nav {
-  height: auto;
+.hero-head .label {
+  color: var(--color-annotation);
 }
 
-nav ul li a:hover,
-nav ul li a.active {
-  color: #ea99b7;
-  font-weight: 700;
+.hero-head h1 {
+  font-size: var(--text-heading-lg);
+  line-height: var(--leading-heading-lg);
+  letter-spacing: var(--tracking-display);
 }
 
-main {
-  flex-grow: 1;
-  width: 85vw;
-  max-width: 1000px;
-  margin: 2.5rem auto 4rem auto;
-  background: #f9fbff;
-  padding: 2.5rem 3rem;
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(108, 160, 220, 0.2);
-  user-select: text;
-}
-
-main h1 {
-  font-size: 2.8rem;
-  margin-bottom: 1.5rem;
-  color: #2f4f8a;
-  text-align: center;
-  letter-spacing: 2px;
-}
-
-.recommend-detail img {
-  height: auto;
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.recommend-detail pre {
-  width: 100%;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  padding: 15px;
-}
-
-/* 分类按钮栏 */
+/* 分类按钮：Source Button 规范，无填充变化 */
 .category-bar {
-  text-align: center;
-  margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-48);
+  margin-bottom: var(--spacing-48);
 }
 
 .category-bar button {
-  background: #f2f8ff;
-  border: 2px solid #3b5ca8;
-  color: #3b5ca8;
-  font-weight: 600;
-  padding: 0.5rem 1.3rem;
-  margin: 0 0.4rem;
-  border-radius: 6px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-buttons);
+  padding: 10px 20px;
+  font-size: var(--text-body);
+  line-height: 1.4;
+  color: var(--color-ink);
   cursor: pointer;
-  transition: background-color 0.3s, color 0.3s;
-  user-select: none;
+  transition: border-color 150ms ease;
 }
 
+.category-bar button:hover,
 .category-bar button.active,
-.category-bar button:hover {
-  background: #ea99b7;
-  border-color: #ea99b7;
-  color: #fff;
+.category-bar button:focus-visible {
+  border-color: var(--color-detection-blue);
 }
 
-/* 推荐列表 */
+.category-bar button:focus-visible {
+  outline: 2px solid var(--color-detection-blue);
+  outline-offset: 4px;
+}
+
 .recommend-list {
   display: flex;
   flex-direction: column;
-  gap: 1.6rem;
+  gap: var(--spacing-24);
 }
 
 .recommend-card {
-  background: #f2f8ff;
-  padding: 1.2rem 1.6rem;
-  border-radius: 10px;
-  box-shadow: 0 6px 14px rgba(108, 160, 220, 0.3);
+  background: var(--surface-pale-card);
+  padding: var(--card-padding);
+  border-radius: var(--radius-cards);
+  border: 1px solid transparent;
   cursor: pointer;
-  transition: box-shadow 0.3s ease;
-  user-select: none;
-  overflow: hidden;
   scroll-margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  transition: box-shadow 200ms ease, border-color 150ms ease;
 }
 
-.recommend-card:hover {
-  box-shadow: 0 12px 28px rgba(234, 153, 183, 0.35);
+.recommend-card:hover,
+.recommend-card:focus-visible {
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-border);
+}
+
+.recommend-card:focus-visible {
+  outline: 2px solid var(--color-detection-blue);
+  outline-offset: 4px;
 }
 
 .recommend-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  user-select: text;
+  align-items: baseline;
+  gap: var(--spacing-16);
 }
 
 .recommend-title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #3b5ca8;
-  flex-grow: 1;
-  transition: all 0.5s ease;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--color-ink);
+  transition: font-size 0.3s ease;
+}
+
+.recommend-card.expanded .recommend-title {
+  font-size: 32px;
+  line-height: 1.1;
 }
 
 .recommend-date {
-  font-size: 0.8rem;
-  color: #999;
-  margin-left: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-coordinate);
+  letter-spacing: var(--tracking-coordinate);
+  color: var(--color-annotation);
   white-space: nowrap;
-  user-select: text;
 }
 
 .recommend-excerpt {
-  margin-top: 0.6rem;
-  color: #555;
-  font-size: 1rem;
-  line-height: 1.5;
-  user-select: text;
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body-sm);
+  color: var(--color-annotation);
 }
 
-/* 高度由 JS 按实际内容设置，避免固定上限截断或拖慢展开动画 */
+/* 展开高度由 JS 按实际内容设置 */
 .recommend-detail {
   max-height: 0;
   opacity: 0;
   overflow: hidden;
   transition: max-height 0.5s ease, opacity 0.5s ease;
-  color: #333;
-  font-size: 1.2rem;
-  line-height: 1.6;
-  user-select: text;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-ink);
+}
+
+.recommend-detail > p:first-child {
+  padding-top: var(--spacing-16);
 }
 
 .recommend-card.expanded .recommend-detail {
   opacity: 1;
 }
 
-.recommend-card.expanded .recommend-title {
-  font-size: 1.6rem;
+.recommend-detail pre {
+  width: 100%;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: var(--spacing-16);
+  margin-top: var(--spacing-16);
+}
+
+.recommend-detail img {
+  height: auto;
+  width: 100%;
+  border-radius: var(--radius-cards);
 }
 
 .empty-state {
   text-align: center;
-  color: #777;
-  user-select: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--color-annotation);
+  padding: var(--spacing-64) var(--spacing-16);
 }
 
 .media-list {
-  margin-top: 1rem;
+  margin-top: var(--spacing-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
 }
 
 .media-label {
-  margin-bottom: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-coordinate);
+  letter-spacing: var(--tracking-coordinate);
+  color: var(--color-annotation);
+  margin-bottom: 8px;
 }
 
 .media-embed {
   width: 100%;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: var(--radius-cards);
   border: 0;
   display: block;
 }
@@ -172,12 +184,8 @@ main h1 {
   height: 500px;
 }
 
-@media (max-width: 600px) {
-  main {
-    width: 90vw;
-    padding: 1.8rem 2rem;
-  }
-  main h1 {
-    font-size: 2rem;
+@media (max-width: 640px) {
+  .hero-head h1 {
+    font-size: var(--text-heading);
   }
 }

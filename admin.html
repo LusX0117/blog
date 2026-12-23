@@ -4,21 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>管理员登录</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
-  <div class="login-box">
+  <main class="login-box">
+    <p class="label">ADMIN / ACCESS</p>
     <h2>管理登录</h2>
     <form id="loginForm">
-      <input type="text" id="username" placeholder="用户名" autocomplete="username">
-      <input type="password" id="password" placeholder="密码" autocomplete="current-password">
-      <button type="submit">登录</button>
+      <div class="field">
+        <label for="username">用户名</label>
+        <input class="param-input" type="text" id="username" placeholder="用户名" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">密码</label>
+        <input class="param-input" type="password" id="password" placeholder="密码" autocomplete="current-password">
+      </div>
+      <button type="submit" class="source-button">登录</button>
     </form>
-    <br>
-    <br>
-    <button type="button" id="homeBtn">主页</button>
+    <button type="button" id="homeBtn" class="source-button">主页</button>
     <div class="error" id="errorMsg" role="alert"></div>
-  </div>
+  </main>
+  <script src="js/utils.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>

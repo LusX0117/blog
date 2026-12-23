@@ -31,16 +31,23 @@
     if (!container) return;
 
     const fragment = document.createDocumentFragment();
+    const kind = containerId === "latest-blogs" ? "BLOG" : "REC";
     [...items]
       .sort(byDateDesc)
       .slice(0, maxCount)
-      .forEach((item) => {
+      .forEach((item, index) => {
         const card = document.createElement("a");
         card.className = "post-card";
         card.href = safeUrl(item.link) || "#";
         card.innerHTML = `
-          <h3>${escapeHtml(item.title)}</h3>
-          <p>${escapeHtml(item.excerpt)}</p>
+          <div class="post-card__meta coordinate">
+            <span>${kind} / ${String(index + 1).padStart(2, "0")}</span>
+            <span>4 STEPS</span>
+          </div>
+          <div class="post-card__body">
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.excerpt)}</p>
+          </div>
           <div class="date">${escapeHtml(item.date)}</div>
         `;
         fragment.appendChild(card);

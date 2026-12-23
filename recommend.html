@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>卢尚贤 的个人推荐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/linefield.css">
   <link rel="stylesheet" href="css/recommend.css">
 </head>
 <body>
@@ -19,25 +23,50 @@
     </ul>
   </nav>
 
-  <main>
-    <h1>个人推荐</h1>
-    <div class="category-bar" aria-label="推荐分类">
-      <button class="active" data-category="all" aria-pressed="true">全部</button>
-      <button data-category="音乐" aria-pressed="false">音乐</button>
-      <button data-category="电影" aria-pressed="false">电影</button>
-      <button data-category="服装" aria-pressed="false">服装</button>
-      <button data-category="游戏" aria-pressed="false">游戏</button>
-      <button data-category="编程" aria-pressed="false">编程</button>
-      <button data-category="其他" aria-pressed="false">其他</button>
-    </div>
-    <div class="recommend-list" id="recommend-list" aria-live="polite"></div>
-  </main>
+  <div class="page-shell">
+    <main>
+      <header class="hero-head">
+        <p class="label">RECOMMEND / 10 ITEMS</p>
+        <h1>个人推荐</h1>
+      </header>
+
+      <section class="linefield-hero linefield-hero--blue" data-linefield data-mark="REC" aria-label="量化线场">
+        <canvas class="linefield-canvas" aria-hidden="true"></canvas>
+        <div class="linefield-hero__content">
+          <div class="linefield-hero__top">
+            <span class="label">LINE FIELD / 03</span>
+            <span class="coordinate">4 STEPS · 1/2/3/4 PX</span>
+          </div>
+          <div class="linefield-card__bottom">
+            <p class="linefield-card__title">音乐、电影、游戏与代码</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="category-bar" aria-label="推荐分类" role="group">
+        <button class="active" data-category="all" aria-pressed="true">全部</button>
+        <button data-category="音乐" aria-pressed="false">音乐</button>
+        <button data-category="电影" aria-pressed="false">电影</button>
+        <button data-category="服装" aria-pressed="false">服装</button>
+        <button data-category="游戏" aria-pressed="false">游戏</button>
+        <button data-category="编程" aria-pressed="false">编程</button>
+        <button data-category="其他" aria-pressed="false">其他</button>
+      </div>
+
+      <div class="recommend-list" id="recommend-list" aria-live="polite"></div>
+    </main>
+  </div>
 
   <footer>
-    &copy; 2025 卢尚贤. 保留所有权利。
+    <span>&copy; 2025 卢尚贤. 保留所有权利。</span>
+    <div class="annotation-meta">
+      <span>一条路径，四档线宽</span>
+      <span class="mono">4 STEPS / 1280 PX</span>
+    </div>
   </footer>
 
   <script src="js/utils.js"></script>
+  <script src="js/linefield.js"></script>
   <script src="js/recommend.js"></script>
 </body>
 </html>
