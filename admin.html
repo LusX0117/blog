@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,15 +9,16 @@
 <body>
   <div class="login-box">
     <h2>管理登录</h2>
-    <input type="text" id="username" placeholder="用户名">
-    <input type="password" id="password" placeholder="密码">
-    <button onclick="login()">登录</button>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="用户名" autocomplete="username">
+      <input type="password" id="password" placeholder="密码" autocomplete="current-password">
+      <button type="submit">登录</button>
+    </form>
     <br>
     <br>
-    <button onclick="index()">主页</button>
-    <div class="error" id="errorMsg"></div>
+    <button type="button" id="homeBtn">主页</button>
+    <div class="error" id="errorMsg" role="alert"></div>
   </div>
-  <br>
   <script src="js/admin.js"></script>
 </body>
 </html>

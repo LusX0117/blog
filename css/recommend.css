@@ -1,46 +1,17 @@
-* {
-  margin: 0; padding: 0; box-sizing: border-box;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-}
 body {
   background: #fff;
-  color: #333;
-  min-height: 100vh;
-  display: flex; flex-direction: column;
 }
+
 nav {
-  background: #e7f0fc;
-  padding: 1rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 2px 6px rgba(81,101,137,0.3);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  height: auto;
 }
-nav .logo {
-  font-weight: 700;
-  font-size: 1.5rem;
-  letter-spacing: 2px;
-  color: #3b5ca8;
-  user-select: none;
-}
-nav ul {
-  list-style: none;
-  display: flex;
-  gap: 1.5rem;
-}
-nav ul li a {
-  font-weight: 600;
-  color: #3b5ca8;
-  text-decoration: none;
-}
+
 nav ul li a:hover,
 nav ul li a.active {
   color: #ea99b7;
   font-weight: 700;
 }
+
 main {
   flex-grow: 1;
   width: 85vw;
@@ -49,9 +20,10 @@ main {
   background: #f9fbff;
   padding: 2.5rem 3rem;
   border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(108,160,220,0.2);
+  box-shadow: 0 8px 24px rgba(108, 160, 220, 0.2);
   user-select: text;
 }
+
 main h1 {
   font-size: 2.8rem;
   margin-bottom: 1.5rem;
@@ -59,23 +31,27 @@ main h1 {
   text-align: center;
   letter-spacing: 2px;
 }
-img{
+
+.recommend-detail img {
   height: auto;
   width: 100%;
   margin-left: auto;
-  margin-right: auto; 
+  margin-right: auto;
 }
-pre{
+
+.recommend-detail pre {
   width: 100%;
-  white-space: pre-wrap; /* This is the key property */
-  word-wrap: break-word; /* For older browsers and better cross-browser compatibility */
+  white-space: pre-wrap;
+  word-wrap: break-word;
   padding: 15px;
 }
+
 /* 分类按钮栏 */
 .category-bar {
   text-align: center;
   margin-bottom: 2rem;
 }
+
 .category-bar button {
   background: #f2f8ff;
   border: 2px solid #3b5ca8;
@@ -88,6 +64,7 @@ pre{
   transition: background-color 0.3s, color 0.3s;
   user-select: none;
 }
+
 .category-bar button.active,
 .category-bar button:hover {
   background: #ea99b7;
@@ -101,25 +78,30 @@ pre{
   flex-direction: column;
   gap: 1.6rem;
 }
+
 .recommend-card {
   background: #f2f8ff;
   padding: 1.2rem 1.6rem;
   border-radius: 10px;
-  box-shadow: 0 6px 14px rgba(108,160,220,0.3);
+  box-shadow: 0 6px 14px rgba(108, 160, 220, 0.3);
   cursor: pointer;
   transition: box-shadow 0.3s ease;
   user-select: none;
   overflow: hidden;
+  scroll-margin-top: 80px;
 }
+
 .recommend-card:hover {
-  box-shadow: 0 12px 28px rgba(234,153,183,0.35);
+  box-shadow: 0 12px 28px rgba(234, 153, 183, 0.35);
 }
+
 .recommend-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   user-select: text;
 }
+
 .recommend-title {
   font-size: 1.3rem;
   font-weight: 700;
@@ -127,6 +109,7 @@ pre{
   flex-grow: 1;
   transition: all 0.5s ease;
 }
+
 .recommend-date {
   font-size: 0.8rem;
   color: #999;
@@ -134,6 +117,7 @@ pre{
   white-space: nowrap;
   user-select: text;
 }
+
 .recommend-excerpt {
   margin-top: 0.6rem;
   color: #555;
@@ -141,6 +125,8 @@ pre{
   line-height: 1.5;
   user-select: text;
 }
+
+/* 高度由 JS 按实际内容设置，避免固定上限截断或拖慢展开动画 */
 .recommend-detail {
   max-height: 0;
   opacity: 0;
@@ -151,26 +137,41 @@ pre{
   line-height: 1.6;
   user-select: text;
 }
-footer {
-  text-align: center;
-  padding: 1rem 0;
-  background: #e7f0fc;
-  color: #666;
-  font-size: 0.9rem;
-  user-select: none;
-}
-/* 展开时 */
+
 .recommend-card.expanded .recommend-detail {
-  max-height: 10000px; /* 一个足够大的值，确保内容完全展开 */
   opacity: 1;
-  /* Removed duplicate .recommend-title selector to avoid conflicts */
 }
 
-/* 卡片展开时标题样式变化 */
 .recommend-card.expanded .recommend-title {
   font-size: 1.6rem;
-  
 }
+
+.empty-state {
+  text-align: center;
+  color: #777;
+  user-select: none;
+}
+
+.media-list {
+  margin-top: 1rem;
+}
+
+.media-label {
+  margin-bottom: 0.4rem;
+}
+
+.media-embed {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 0;
+  display: block;
+}
+
+.media-video {
+  height: 500px;
+}
+
 @media (max-width: 600px) {
   main {
     width: 90vw;

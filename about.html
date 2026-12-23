@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/about.css">
   <title>关于 卢尚贤</title>
-
 </head>
 <body>
   <nav>
@@ -20,17 +20,17 @@
   </nav>
 
   <main>
-    <div class="carousel">
-  <div class="carousel-inner" id="carouselInner">
-    <img src="img/1.jpg" alt="关于我1" onclick="previewImage(this.src)">
-    <img src="img/2.jpg" alt="关于我2" onclick="previewImage(this.src)">
-    <img src="img/3.jpg" alt="关于我3" onclick="previewImage(this.src)">
-    <img src="img/4.jpg" alt="关于我4" onclick="previewImage(this.src)">
-    <img src="img/5.jpg" alt="关于我5" onclick="previewImage(this.src)">
-  </div>
-  <button class="carousel-btn prev" onclick="prevSlide()">&#10094;</button>
-  <button class="carousel-btn next" onclick="nextSlide()">&#10095;</button>
-</div>
+    <div class="carousel" tabindex="0" aria-label="照片轮播，可用左右方向键切换">
+      <div class="carousel-inner" id="carouselInner">
+        <img src="img/1.jpg" alt="关于我1" decoding="async">
+        <img src="img/2.jpg" alt="关于我2" decoding="async">
+        <img src="img/3.jpg" alt="关于我3" decoding="async">
+        <img src="img/4.jpg" alt="关于我4" decoding="async">
+        <img src="img/5.jpg" alt="关于我5" decoding="async">
+      </div>
+      <button type="button" class="carousel-btn prev" aria-label="上一张">&#10094;</button>
+      <button type="button" class="carousel-btn next" aria-label="下一张">&#10095;</button>
+    </div>
     <h1>关于 卢尚贤</h1>
 
     <p>
@@ -67,10 +67,10 @@
   <footer>
     &copy; 2025 卢尚贤. 保留所有权利。
   </footer>
-  <div class="image-preview-overlay" id="previewOverlay">
-    <span class="close-preview" onclick="closePreview()">×</span>
-    <img id="previewImage" src="" alt="放大预览" />
-  </div>  
+  <div class="image-preview-overlay" id="previewOverlay" role="dialog" aria-modal="true" aria-label="图片放大预览" aria-hidden="true">
+    <button type="button" class="close-preview" aria-label="关闭预览">×</button>
+    <img id="previewImage" alt="放大预览" />
+  </div>
   <script src="js/about.js"></script>
 </body>
 </html>

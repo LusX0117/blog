@@ -1,44 +1,17 @@
-* {
-  margin: 0; padding: 0; box-sizing: border-box;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-}
 body {
   background: #ffffff;
-  color: #333;
-  min-height: 100vh;
-  display: flex; flex-direction: column;
 }
+
 nav {
-  background: #e7f0fc;
-  padding: 1rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 2px 6px rgba(81, 101, 137, 0.3);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  height: auto;
 }
-nav .logo {
-  font-weight: 700;
-  font-size: 1.5rem;
-  letter-spacing: 2px;
-  color: #3b5ca8;
-  user-select: none;
-}
-nav ul {
-  list-style: none;
-  display: flex;
-  gap: 1.5rem;
-}
-nav ul li a {
-  font-weight: 600;
-  color: #3b5ca8;
-  text-decoration: none;
-}
-nav ul li a:hover {
+
+nav ul li a:hover,
+nav ul li a.active {
   color: #ea99b7;
+  font-weight: 700;
 }
+
 main {
   flex-grow: 1;
   width: 85vw;
@@ -47,9 +20,10 @@ main {
   background: #f9fbff;
   padding: 2.5rem 3rem;
   border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(108,160,220,0.2);
+  box-shadow: 0 8px 24px rgba(108, 160, 220, 0.2);
   user-select: text;
 }
+
 main h1 {
   font-size: 2.8rem;
   margin-bottom: 1.5rem;
@@ -57,6 +31,7 @@ main h1 {
   text-align: center;
   letter-spacing: 2px;
 }
+
 main p {
   font-size: 1.1rem;
   line-height: 1.7;
@@ -64,9 +39,11 @@ main p {
   margin-bottom: 1.4rem;
   white-space: pre-line;
 }
+
 main section {
   margin-top: 2rem;
 }
+
 main section h2 {
   color: #6ca0dc;
   border-bottom: 2px solid #ea99b7;
@@ -74,14 +51,7 @@ main section h2 {
   margin-bottom: 1rem;
   user-select: none;
 }
-footer {
-  text-align: center;
-  padding: 1rem 0;
-  background: #e7f0fc;
-  color: #666;
-  font-size: 0.9rem;
-  user-select: none;
-}
+
 @media (max-width: 600px) {
   main {
     width: 90vw;
@@ -91,6 +61,7 @@ footer {
     font-size: 2rem;
   }
 }
+
 .carousel {
   position: relative;
   width: 100%;
@@ -105,16 +76,16 @@ footer {
 .carousel-inner {
   display: flex;
   transition: transform 0.5s ease-in-out;
-  height: 500px; /* 固定容器高度 */
+  height: 500px;
 }
 
 .carousel-inner img {
   flex: 0 0 100%;
-  object-fit: cover;  /* 保持原比例完整显示 */
+  object-fit: cover;
   height: 100%;
   width: 100%;
   background: #fff;
-  display: block;       /* 去除底部白边 */
+  display: block;
   cursor: pointer;
 }
 
@@ -134,22 +105,17 @@ footer {
 .prev { left: 10px; }
 .next { right: 10px; }
 
-.prev {
-  left: 10px;
-}
-
-.next {
-  right: 10px;
-}
-
 .carousel-btn:hover {
-  background: rgba(0,0,0,0.6);
+  background: rgba(0, 0, 0, 0.6);
 }
+
 .image-preview-overlay {
   display: none;
   position: fixed;
-  top: 0; left: 0;
-  width: 100vw; height: 100vh;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   background-color: rgba(0, 0, 0, 0.7);
   justify-content: center;
   align-items: center;
@@ -160,7 +126,7 @@ footer {
   max-width: 90%;
   max-height: 90%;
   object-fit: contain;
-  box-shadow: 0 0 20px rgba(255,255,255,0.4);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
   border-radius: 8px;
 }
 
@@ -168,6 +134,8 @@ footer {
   position: absolute;
   top: 20px;
   right: 30px;
+  background: none;
+  border: 0;
   font-size: 2rem;
   color: #fff;
   cursor: pointer;

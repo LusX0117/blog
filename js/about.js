@@ -1,33 +1,104 @@
+(function () {
+  "use strict";
+
+  const carousel = document.querySelector(".carousel");
+  const carouselInner = document.getElementById("carouselInner");
+  if (!carouselInner) return;
+
+  const slides = Array.from(carouselInner.children);
+  const totalSlides = slides.length;
+  const prevBtn = carousel?.querySelector(".carousel-btn.prev");
+  const nextBtn = carousel?.querySelector(".carousel-btn.next");
+  const overlay = document.getElementById("previewOverlay");
+  const previewImage = document.getElementById("previewImage");
+  const closeBtn = overlay?.querySelector(".close-preview");
+
   let currentSlide = 0;
-const carouselInner = document.getElementById('carouselInner');
-const totalSlides = carouselInner.children.length;
-let autoSlideInterval = null;
+  let autoSlideInterval = null;
+  let lastFocusedElement = null;
 
-function showSlide(index) {
-  currentSlide = (index + totalSlides) % totalSlides;
-  carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
-}
+  function showSlide(index) {
+    if (totalSlides === 0) return;
+    currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
+    carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+  }
 
-function nextSlide() {
-  showSlide(currentSlide + 1);
-  resetAutoSlide();
-}
+  function stopAutoSlide() {
+    clearInterval(autoSlideInterval);
+    autoSlideInterval = null;
+  }
 
-function prevSlide() {
-  showSlide(currentSlide - 1);
-  resetAutoSlide();
-}
+  function startAutoSlide() {
+    if (totalSlides < 2 || document.hidden || autoSlideInterval) return;
+    autoSlideInterval = setInterval(() => showSlide(currentSlide + 1), 5000);
+  }
 
-function startAutoSlide() {
-  autoSlideInterval = setInterval(() => {
+  function resetAutoSlide() {
+    stopAutoSlide();
+    startAutoSlide();
+  }
+
+  // 轮播控制
+  prevBtn?.addEventListener("click", () => {
+    showSlide(currentSlide - 1);
+    resetAutoSlide();
+  });
+
+  nextBtn?.addEventListener("click", () => {
     showSlide(currentSlide + 1);
-  }, 5000);
-}
+    resetAutoSlide();
+  });
 
-function resetAutoSlide() {
-  clearInterval(autoSlideInterval);
+  slides.forEach((img) => {
+    img.addEventListener("click", () => openPreview(img.src, img.alt));
+  });
+
+  // 图片放大预览（原页面通过 onclick 调用但缺失实现，此处补全）
+  function openPreview(src, alt) {
+    if (!overlay || !previewImage) return;
+    lastFocusedElement = document.activeElement;
+    previewImage.src = src;
+    previewImage.alt = alt || "放大预览";
+    overlay.style.display = "flex";
+    overlay.setAttribute("aria-hidden", "false");
+    stopAutoSlide();
+    closeBtn?.focus();
+  }
+
+  function closePreview() {
+    if (!overlay || overlay.style.display === "none") return;
+    overlay.style.display = "none";
+    overlay.setAttribute("aria-hidden", "true");
+    previewImage?.removeAttribute("src");
+    startAutoSlide();
+    lastFocusedElement?.focus?.();
+  }
+
+  closeBtn?.addEventListener("click", closePreview);
+  overlay?.addEventListener("click", (event) => {
+    if (event.target === overlay) closePreview();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closePreview();
+    } else if (overlay?.style.display !== "none" && overlay?.style.display) {
+      return; // 预览打开时不切换轮播
+    } else if (event.key === "ArrowLeft") {
+      showSlide(currentSlide - 1);
+      resetAutoSlide();
+    } else if (event.key === "ArrowRight") {
+      showSlide(currentSlide + 1);
+      resetAutoSlide();
+    }
+  });
+
+  // 页面切到后台时暂停定时器，避免无效重排
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopAutoSlide();
+    else startAutoSlide();
+  });
+
+  showSlide(0);
   startAutoSlide();
-}
-
-// 初始化自动轮播
-startAutoSlide();
+})();

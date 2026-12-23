@@ -1,80 +1,91 @@
-// 登录验证
-    if (sessionStorage.getItem("isLoggedIn") !== "true") {
-      alert("未授权访问，请先登录。");
-      window.location.href = "admin.html";
-    }
+(function () {
+  "use strict";
 
-    // 博客管理逻辑
-    let blogs = [];
+  const { escapeHtml, safeUrl } = window.BlogUtils;
 
-    function addBlog() {
-      const title = document.getElementById("blogTitle").value;
-      const excerpt = document.getElementById("blogExcerpt").value;
-      const content = document.getElementById("blogContent").value;
+  // 登录验证：未授权时立即终止后续初始化
+  if (sessionStorage.getItem("isLoggedIn") !== "true") {
+    alert("未授权访问，请先登录。");
+    window.location.replace("admin.html");
+    return;
+  }
 
-      if (title && excerpt && content) {
-        blogs.push({ title, excerpt, content });
-        renderBlogs();
-        document.getElementById("blogTitle").value = '';
-        document.getElementById("blogExcerpt").value = '';
-        document.getElementById("blogContent").value = '';
-      }
-    }
+  // 数据仅存于当前页面内存（与原实现一致，刷新后重置）
+  const blogs = [];
+  const recommends = [];
 
-    function deleteBlog(index) {
-      blogs.splice(index, 1);
-      renderBlogs();
-    }
+  const blogList = document.getElementById("blogList");
+  const recList = document.getElementById("recList");
 
-    function renderBlogs() {
-      const container = document.getElementById("blogList");
-      container.innerHTML = '';
-      blogs.forEach((b, i) => {
-        const div = document.createElement("div");
-        div.className = "item";
-        div.innerHTML = `<strong>${b.title}</strong><br>${b.excerpt}<br><button onclick="deleteBlog(${i})">删除</button>`;
-        container.appendChild(div);
-      });
-    }
+  function renderBlogs() {
+    blogList.innerHTML = blogs
+      .map(
+        (blog, index) => `
+          <div class="item">
+            <strong>${escapeHtml(blog.title)}</strong><br>
+            ${escapeHtml(blog.excerpt)}<br>
+            <button type="button" data-index="${index}">删除</button>
+          </div>
+        `
+      )
+      .join("");
+  }
 
-    // 推荐管理逻辑
-    let recommends = [];
+  function renderRecs() {
+    recList.innerHTML = recommends
+      .map((rec, index) => {
+        const url = safeUrl(rec.link);
+        return `
+          <div class="item">
+            <strong>[${escapeHtml(rec.category)}] ${escapeHtml(rec.title)}</strong><br>
+            ${escapeHtml(rec.excerpt)}<br>
+            ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(rec.link)}</a><br>` : escapeHtml(rec.link) + "<br>"}
+            <button type="button" data-index="${index}">删除</button>
+          </div>
+        `;
+      })
+      .join("");
+  }
 
-    function addRecommend() {
-      const category = document.getElementById("recCategory").value;
-      const title = document.getElementById("recTitle").value;
-      const excerpt = document.getElementById("recExcerpt").value;
-      const link = document.getElementById("recLink").value;
+  function bindForm(formId, fields, onSubmit) {
+    const form = document.getElementById(formId);
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const values = fields.map((id) => document.getElementById(id).value.trim());
+      if (values.some((value) => !value)) return;
+      onSubmit(values);
+      form.reset();
+    });
+  }
 
-      if (title && excerpt && link) {
-        recommends.push({ category, title, excerpt, link });
-        renderRecs();
-        document.getElementById("recTitle").value = '';
-        document.getElementById("recExcerpt").value = '';
-        document.getElementById("recLink").value = '';
-      }
-    }
+  bindForm("blogForm", ["blogTitle", "blogExcerpt", "blogContent"], ([title, excerpt, content]) => {
+    blogs.push({ title, excerpt, content });
+    renderBlogs();
+  });
 
-    function deleteRecommend(index) {
-      recommends.splice(index, 1);
-      renderRecs();
-    }
+  bindForm("recForm", ["recCategory", "recTitle", "recExcerpt", "recLink"], ([category, title, excerpt, link]) => {
+    recommends.push({ category, title, excerpt, link });
+    renderRecs();
+  });
 
-    function renderRecs() {
-      const container = document.getElementById("recList");
-      container.innerHTML = '';
-      recommends.forEach((r, i) => {
-        const div = document.createElement("div");
-        div.className = "item";
-        div.innerHTML = `<strong>[${r.category}] ${r.title}</strong><br>${r.excerpt}<br><a href="${r.link}" target="_blank">${r.link}</a><br><button onclick="deleteRecommend(${i})">删除</button>`;
-        container.appendChild(div);
-      });
-    }
+  // 事件委托：删除后无需重新绑定每个按钮
+  blogList?.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-index]");
+    if (!button) return;
+    blogs.splice(Number(button.dataset.index), 1);
+    renderBlogs();
+  });
 
-    // 关于我内容保存
-    function saveAbout() {
-      const aboutContent = document.getElementById("aboutText").value;
-      alert("关于我内容已保存（仅在当前浏览器中模拟保存）");
-      // 实际应用应发送至服务器
-      console.log("关于我内容：", aboutContent);
-    }
+  recList?.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-index]");
+    if (!button) return;
+    recommends.splice(Number(button.dataset.index), 1);
+    renderRecs();
+  });
+
+  document.getElementById("saveAboutBtn")?.addEventListener("click", () => {
+    const aboutContent = document.getElementById("aboutText").value;
+    alert("关于我内容已保存（仅在当前浏览器中模拟保存）");
+    console.log("关于我内容：", aboutContent);
+  });
+})();

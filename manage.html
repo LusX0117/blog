@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <title>管理后台 - 卢尚贤</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="css/manage.css">
- 
-
 </head>
 <body>
 
@@ -16,33 +14,37 @@
 
   <div class="section" id="blogManager">
     <h2>博客管理</h2>
-    <label>标题</label>
-    <input type="text" id="blogTitle">
-    <label>摘要</label>
-    <input type="text" id="blogExcerpt">
-    <label>内容</label>
-    <textarea id="blogContent" rows="4"></textarea>
-    <button onclick="addBlog()">添加博客</button>
+    <form id="blogForm">
+      <label>标题</label>
+      <input type="text" id="blogTitle">
+      <label>摘要</label>
+      <input type="text" id="blogExcerpt">
+      <label>内容</label>
+      <textarea id="blogContent" rows="4"></textarea>
+      <button type="submit">添加博客</button>
+    </form>
 
     <div class="item-list" id="blogList"></div>
   </div>
 
   <div class="section" id="recommendManager">
     <h2>推荐管理</h2>
-    <label>类别</label>
-    <select id="recCategory">
-      <option>音乐</option>
-      <option>电影</option>
-      <option>服装</option>
-      <option>游戏</option>
-    </select>
-    <label>标题</label>
-    <input type="text" id="recTitle">
-    <label>摘要</label>
-    <input type="text" id="recExcerpt">
-    <label>链接</label>
-    <input type="text" id="recLink">
-    <button onclick="addRecommend()">添加推荐</button>
+    <form id="recForm">
+      <label>类别</label>
+      <select id="recCategory">
+        <option>音乐</option>
+        <option>电影</option>
+        <option>服装</option>
+        <option>游戏</option>
+      </select>
+      <label>标题</label>
+      <input type="text" id="recTitle">
+      <label>摘要</label>
+      <input type="text" id="recExcerpt">
+      <label>链接</label>
+      <input type="text" id="recLink">
+      <button type="submit">添加推荐</button>
+    </form>
 
     <div class="item-list" id="recList"></div>
   </div>
@@ -51,9 +53,10 @@
     <h2>关于我</h2>
     <label>简介内容</label>
     <textarea id="aboutText" rows="6"></textarea>
-    <button onclick="saveAbout()">保存内容</button>
+    <button type="button" id="saveAboutBtn">保存内容</button>
   </div>
 
+  <script src="js/utils.js"></script>
   <script src="js/manage.js"></script>
 </body>
 </html>

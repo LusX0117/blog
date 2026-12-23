@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>卢尚贤 的个人推荐</title>
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/recommend.css">
 </head>
 <body>
@@ -21,13 +22,13 @@
   <main>
     <h1>个人推荐</h1>
     <div class="category-bar" aria-label="推荐分类">
-      <button class="active" data-category="all">全部</button>
-      <button data-category="音乐">音乐</button>
-      <button data-category="电影">电影</button>
-      <button data-category="服装">服装</button>
-      <button data-category="游戏">游戏</button>
-      <button data-category="编程">编程</button>
-      <button data-category="其他">其他</button>
+      <button class="active" data-category="all" aria-pressed="true">全部</button>
+      <button data-category="音乐" aria-pressed="false">音乐</button>
+      <button data-category="电影" aria-pressed="false">电影</button>
+      <button data-category="服装" aria-pressed="false">服装</button>
+      <button data-category="游戏" aria-pressed="false">游戏</button>
+      <button data-category="编程" aria-pressed="false">编程</button>
+      <button data-category="其他" aria-pressed="false">其他</button>
     </div>
     <div class="recommend-list" id="recommend-list" aria-live="polite"></div>
   </main>
@@ -36,6 +37,7 @@
     &copy; 2025 卢尚贤. 保留所有权利。
   </footer>
 
+  <script src="js/utils.js"></script>
   <script src="js/recommend.js"></script>
 </body>
 </html>
